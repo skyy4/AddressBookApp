@@ -13,39 +13,28 @@ public class AddressBookService {
     @Autowired
     private ContactRepository contactRepository;
 
-    /**
-     * Get all contacts from the database
-     * @return List of all contacts
-     */
     public List<Contact> getAllContacts() {
         return contactRepository.findAll();
     }
 
-    /**
-     * Get a single contact by ID
-     * @param id Contact ID
-     * @return Optional containing the contact if found
-     */
     public Optional<Contact> getContactById(Integer id) {
+        if (id == null) {
+            return Optional.empty();
+        }
         return contactRepository.findById(id);
     }
 
-    /**
-     * Add a new contact
-     * @param contact Contact object to add
-     * @return Saved contact
-     */
     public Contact addContact(Contact contact) {
+        if (contact == null) {
+            throw new IllegalArgumentException("Contact cannot be null");
+        }
         return contactRepository.save(contact);
     }
 
-    /**
-     * Update an existing contact
-     * @param id Contact ID
-     * @param contact Updated contact object
-     * @return Updated contact or empty Optional if not found
-     */
     public Optional<Contact> updateContact(Integer id, Contact contact) {
+        if (id == null || contact == null) {
+            return Optional.empty();
+        }
         Optional<Contact> existingContact = contactRepository.findById(id);
         if (existingContact.isPresent()) {
             Contact contactToUpdate = existingContact.get();
@@ -78,12 +67,10 @@ public class AddressBookService {
         return Optional.empty();
     }
 
-    /**
-     * Delete a contact by ID
-     * @param id Contact ID
-     * @return true if deletion was successful, false otherwise
-     */
     public boolean deleteContact(Integer id) {
+        if (id == null) {
+            return false;
+        }
         if (contactRepository.existsById(id)) {
             contactRepository.deleteById(id);
             return true;

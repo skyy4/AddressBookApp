@@ -17,20 +17,12 @@ public class AddressBookController {
     @Autowired
     private AddressBookService addressBookService;
 
-    /**
-     * GET /contacts
-     * Retrieve all contacts
-     */
     @GetMapping
     public ResponseEntity<List<Contact>> getAllContacts() {
         List<Contact> contacts = addressBookService.getAllContacts();
         return ResponseEntity.ok(contacts);
     }
 
-    /**
-     * GET /contacts/{id}
-     * Retrieve a specific contact by ID
-     */
     @GetMapping("/{id}")
     public ResponseEntity<Contact> getContactById(@PathVariable Integer id) {
         Optional<Contact> contact = addressBookService.getContactById(id);
@@ -42,20 +34,12 @@ public class AddressBookController {
         }
     }
 
-    /**
-     * POST /contacts
-     * Create a new contact
-     */
     @PostMapping
     public ResponseEntity<Contact> addContact(@RequestBody Contact contact) {
         Contact savedContact = addressBookService.addContact(contact);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedContact);
     }
 
-    /**
-     * PUT /contacts/{id}
-     * Update an existing contact
-     */
     @PutMapping("/{id}")
     public ResponseEntity<Contact> updateContact(
             @PathVariable Integer id,
@@ -69,10 +53,6 @@ public class AddressBookController {
         }
     }
 
-    /**
-     * DELETE /contacts/{id}
-     * Delete a contact by ID
-     */
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteContact(@PathVariable Integer id) {
         boolean isDeleted = addressBookService.deleteContact(id);
